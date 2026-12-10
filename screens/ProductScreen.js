@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 
 import {
   View,
@@ -8,6 +8,7 @@ import {
   FlatList,
   Pressable,
   Alert,
+  TextInput,
 } from 'react-native';
 
 const products = [
@@ -64,12 +65,73 @@ const products = [
     id: '8',
     code: 'BRG008',
     name: 'Lemari Arsip',
-    category: 'Perabotan',
+    category: 'Furniture',
     stock: 10,
+  },
+
+  // Data barang tambahan Modul 3
+  {
+    id: '9',
+    code: 'BRG009',
+    name: 'Scanner Canon',
+    category: 'Elektronik',
+    stock: 8,
+  },
+  {
+    id: '10',
+    code: 'BRG010',
+    name: 'Kertas A4',
+    category: 'ATK',
+    stock: 100,
+  },
+  {
+    id: '11',
+    code: 'BRG011',
+    name: 'Pulpen',
+    category: 'ATK',
+    stock: 150,
+  },
+  {
+    id: '12',
+    code: 'BRG012',
+    name: 'Map Folder',
+    category: 'ATK',
+    stock: 60,
+  },
+  {
+    id: '13',
+    code: 'BRG013',
+    name: 'Meja Kantor',
+    category: 'Furniture',
+    stock: 6,
+  },
+  {
+    id: '14',
+    code: 'BRG014',
+    name: 'Kursi Kantor',
+    category: 'Furniture',
+    stock: 12,
+  },
+  {
+    id: '15',
+    code: 'BRG015',
+    name: 'Stapler',
+    category: 'ATK',
+    stock: 20,
   },
 ];
 
+const categories = [
+  'Semua',
+  'Elektronik',
+  'Aksesoris',
+  'ATK',
+  'Furniture',
+];
+
 export default function ProductScreen() {
+  const [search, setSearch] = useState('');
+  const [category, setCategory] = useState('Semua');
 
   const handleDetail = (item) => {
     Alert.alert(
@@ -81,12 +143,23 @@ export default function ProductScreen() {
     );
   };
 
+  // Fungsi pencarian dan filter barang
+  const filteredProducts = products.filter((item) => {
+    const matchesSearch =
+      item.name.toLowerCase().includes(search.toLowerCase()) ||
+      item.code.toLowerCase().includes(search.toLowerCase());
+
+    const matchesCategory =
+      category === 'Semua' || item.category === category;
+
+    return matchesSearch && matchesCategory;
+  });
+
   const renderItem = ({ item }) => (
     <Pressable
       style={styles.card}
       onPress={() => handleDetail(item)}
     >
-
       <View style={styles.iconContainer}>
         <View style={styles.iconBox}>
           <View style={styles.iconTop} />
@@ -94,7 +167,6 @@ export default function ProductScreen() {
       </View>
 
       <View style={styles.info}>
-
         <Text style={styles.code}>
           {item.code}
         </Text>
@@ -106,11 +178,9 @@ export default function ProductScreen() {
         <Text style={styles.category}>
           {item.category}
         </Text>
-
       </View>
 
       <View style={styles.stockBox}>
-
         <Text style={styles.stockNumber}>
           {item.stock}
         </Text>
@@ -118,17 +188,15 @@ export default function ProductScreen() {
         <Text style={styles.stockText}>
           stok
         </Text>
-
       </View>
-
     </Pressable>
   );
 
   return (
     <View style={styles.container}>
 
+      {/* Header */}
       <View style={styles.header}>
-
         <View style={styles.headerInfo}>
           <Text style={styles.title}>
             Data Barang
@@ -152,15 +220,67 @@ export default function ProductScreen() {
             ⚙
           </Text>
         </Pressable>
-
       </View>
 
+      {/* Kolom pencarian */}
+      <TextInput
+        style={styles.searchInput}
+        placeholder="Cari kode atau nama barang..."
+        placeholderTextColor="#A69AAF"
+        value={search}
+        onChangeText={setSearch}
+      />
+
+      {/* Filter kategori */}
+      <Text style={styles.filterTitle}>
+        Filter Kategori
+      </Text>
+
+      <View style={styles.categoryContainer}>
+        {categories.map((item) => (
+          <Pressable
+            key={item}
+            style={[
+              styles.categoryButton,
+              category === item && styles.activeCategory,
+            ]}
+            onPress={() => setCategory(item)}
+          >
+            <Text
+              style={[
+                styles.categoryButtonText,
+                category === item && styles.activeCategoryText,
+              ]}
+            >
+              {item}
+            </Text>
+          </Pressable>
+        ))}
+      </View>
+
+      {/* Jumlah hasil */}
+      <Text style={styles.resultText}>
+        Menampilkan {filteredProducts.length} barang
+      </Text>
+
+      {/* Daftar barang */}
       <FlatList
-        data={products}
+        data={filteredProducts}
         keyExtractor={(item) => item.id}
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.list}
+        ListEmptyComponent={
+          <View style={styles.emptyContainer}>
+            <Text style={styles.emptyTitle}>
+              Barang tidak ditemukan
+            </Text>
+
+            <Text style={styles.emptyText}>
+              Coba gunakan kata pencarian atau kategori lain.
+            </Text>
+          </View>
+        }
       />
 
     </View>
@@ -215,9 +335,69 @@ const styles = StyleSheet.create({
     color: '#625078',
   },
 
+  // Style pencarian
+  searchInput: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 14,
+    paddingHorizontal: 15,
+    height: 48,
+    fontSize: 13,
+    color: '#30263D',
+    marginTop: 20,
+    borderWidth: 1,
+    borderColor: '#E8DFEF',
+  },
+
+  // Style filter
+  filterTitle: {
+    fontSize: 13,
+    fontWeight: '800',
+    color: '#30263D',
+    marginTop: 17,
+    marginBottom: 9,
+  },
+
+  categoryContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 7,
+  },
+
+  categoryButton: {
+    backgroundColor: '#FFFFFF',
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: '#E8DFEF',
+  },
+
+  activeCategory: {
+    backgroundColor: '#625078',
+    borderColor: '#625078',
+  },
+
+  categoryButtonText: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: '#625078',
+  },
+
+  activeCategoryText: {
+    color: '#FFFFFF',
+  },
+
+  resultText: {
+    fontSize: 11,
+    color: '#81778B',
+    marginTop: 14,
+    marginBottom: 2,
+  },
+
   list: {
-    paddingTop: 18,
+    paddingTop: 12,
     paddingBottom: 100,
+    flexGrow: 1,
   },
 
   card: {
@@ -293,6 +473,26 @@ const styles = StyleSheet.create({
   stockText: {
     fontSize: 10,
     color: '#81778B',
+  },
+
+  // Tampilan jika barang tidak ditemukan
+  emptyContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 45,
+  },
+
+  emptyTitle: {
+    fontSize: 16,
+    fontWeight: '800',
+    color: '#625078',
+  },
+
+  emptyText: {
+    fontSize: 12,
+    color: '#81778B',
+    textAlign: 'center',
+    marginTop: 8,
   },
 
 });
