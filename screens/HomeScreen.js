@@ -5,81 +5,86 @@ import {
   Text,
   StyleSheet,
   ScrollView,
-  SafeAreaView,
-  StatusBar,
   Pressable,
   Alert,
+  StatusBar,
+  SafeAreaView,
 } from 'react-native';
 
 export default function HomeScreen() {
-  const menuKlik = (nama) => {
-    Alert.alert(
-      'Mobile Warehouse',
-      'Kamu memilih menu ' + nama
-    );
+  const menu = [
+    {
+      icon: '📦',
+      title: 'Data Barang',
+      desc: 'Kelola data barang gudang',
+    },
+    {
+      icon: '🔄',
+      title: 'Transaksi',
+      desc: 'Kelola barang masuk dan keluar',
+    },
+    {
+      icon: '📋',
+      title: 'Riwayat',
+      desc: 'Lihat riwayat aktivitas gudang',
+    },
+  ];
+
+  const pengaturan = () => {
+    Alert.alert('Pengaturan', 'Menu pengaturan aplikasi gudang');
+  };
+
+  const bukaMenu = (nama) => {
+    Alert.alert(nama, 'Menu ' + nama + ' dipilih');
   };
 
   return (
     <SafeAreaView style={styles.safeArea}>
       <StatusBar
-        backgroundColor="#F7F3FA"
+        backgroundColor="#F5F1FA"
         barStyle="dark-content"
       />
 
       <ScrollView
+        style={styles.container}
+        contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.container}
       >
-
-        {/* HEADER */}
         <View style={styles.header}>
           <View>
-            <Text style={styles.appName}>
+            <Text style={styles.namaGudang}>
               SyaJaya GUDANG
             </Text>
-
-            <Text style={styles.dashboard}>
+            <Text style={styles.judul}>
               Dashboard
             </Text>
           </View>
 
           <Pressable
-            style={styles.settingButton}
-            onPress={() =>
-              Alert.alert(
-                'Pengaturan',
-                'Menu pengaturan aplikasi Mobile Warehouse'
-              )
-            }
+            style={styles.btnSetting}
+            onPress={pengaturan}
           >
-            <Text style={styles.settingIcon}>
-              ⚙️
-            </Text>
+            <Text style={styles.iconSetting}>⚙️</Text>
           </Pressable>
         </View>
 
-        {/* KARTU SAMBUTAN */}
-        <View style={styles.welcomeCard}>
-          <Text style={styles.welcomeTitle}>
+        <View style={styles.welcome}>
+          <Text style={styles.salam}>
             Halo, Allsa Sara! 👋
           </Text>
-
-          <Text style={styles.welcomeText}>
+          <Text style={styles.descWelcome}>
             Selamat datang di Mobile Warehouse Management System.
           </Text>
-
-          <Text style={styles.welcomeCode}>
+          <Text style={styles.nim}>
             PT.202413007
           </Text>
         </View>
 
-        {/* RINGKASAN GUDANG */}
         <Text style={styles.sectionTitle}>
           Ringkasan Gudang
         </Text>
 
-        <View style={styles.statsContainer}>
-
+        <View style={styles.statistik}>
           <View style={styles.statCard}>
             <Text style={styles.statIcon}>📦</Text>
             <Text style={styles.statNumber}>120</Text>
@@ -97,88 +102,34 @@ export default function HomeScreen() {
             <Text style={styles.statNumber}>18</Text>
             <Text style={styles.statLabel}>Barang Keluar</Text>
           </View>
-
         </View>
 
-        {/* MENU UTAMA */}
         <Text style={styles.sectionTitle}>
           Menu Utama
         </Text>
 
-        <Pressable
-          style={styles.menuCard}
-          onPress={() => menuKlik('Data Barang')}
-        >
-          <Text style={styles.menuIcon}>📦</Text>
+        {menu.map((item, index) => (
+          <Pressable
+            key={index}
+            style={styles.menuCard}
+            onPress={() => bukaMenu(item.title)}
+          >
+            <View style={styles.menuIcon}>
+              <Text style={styles.iconText}>
+                {item.icon}
+              </Text>
+            </View>
 
-          <View style={styles.menuContent}>
-            <Text style={styles.menuTitle}>
-              Data Barang
-            </Text>
-
-            <Text style={styles.menuDescription}>
-              Kelola data barang gudang
-            </Text>
-          </View>
-        </Pressable>
-
-        <Pressable
-          style={styles.menuCard}
-          onPress={() => menuKlik('Transaksi')}
-        >
-          <Text style={styles.menuIcon}>🔄</Text>
-
-          <View style={styles.menuContent}>
-            <Text style={styles.menuTitle}>
-              Transaksi
-            </Text>
-
-            <Text style={styles.menuDescription}>
-              Kelola barang masuk dan keluar
-            </Text>
-          </View>
-        </Pressable>
-
-        <Pressable
-          style={styles.menuCard}
-          onPress={() => menuKlik('Riwayat')}
-        >
-          <Text style={styles.menuIcon}>📋</Text>
-
-          <View style={styles.menuContent}>
-            <Text style={styles.menuTitle}>
-              Riwayat
-            </Text>
-
-            <Text style={styles.menuDescription}>
-              Lihat riwayat transaksi
-            </Text>
-          </View>
-        </Pressable>
-
-        {/* INFORMASI */}
-        <View style={styles.infoCard}>
-          <Text style={styles.infoTitle}>
-            Informasi
-          </Text>
-
-          <Text style={styles.infoText}>
-            Gunakan aplikasi ini untuk mengelola data barang
-            dan aktivitas gudang secara lebih terstruktur.
-          </Text>
-        </View>
-
-        {/* FOOTER */}
-        <View style={styles.footer}>
-          <Text style={styles.footerText}>
-            Mobile Warehouse Management System
-          </Text>
-
-          <Text style={styles.footerSubText}>
-            Modul 2 • React Native + Expo
-          </Text>
-        </View>
-
+            <View style={styles.menuInfo}>
+              <Text style={styles.menuTitle}>
+                {item.title}
+              </Text>
+              <Text style={styles.menuDesc}>
+                {item.desc}
+              </Text>
+            </View>
+          </Pressable>
+        ))}
       </ScrollView>
     </SafeAreaView>
   );
@@ -187,182 +138,154 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#F7F3FA',
+    backgroundColor: '#F5F1FA',
   },
 
   container: {
-    paddingHorizontal: 22,
-    paddingTop: 25,
-    paddingBottom: 30,
+    flex: 1,
+  },
+
+  content: {
+    paddingHorizontal: 18,
+    paddingTop: 42,
+    paddingBottom: 20,
   },
 
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    marginBottom: 22,
+  },
+
+  namaGudang: {
+    fontSize: 10,
+    color: '#77648B',
+    fontWeight: '600',
+    letterSpacing: 1,
+  },
+
+  judul: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#292333',
+    marginTop: 4,
+  },
+
+  btnSetting: {
+    width: 42,
+    height: 42,
+    borderRadius: 22,
+    backgroundColor: '#E4D9F0',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
+  iconSetting: {
+    fontSize: 22,
+  },
+
+  welcome: {
+    backgroundColor: '#68527C',
+    borderRadius: 22,
+    padding: 20,
     marginBottom: 28,
   },
 
-  appName: {
-    fontSize: 13,
-    letterSpacing: 2,
-    color: '#81708F',
-    fontWeight: '700',
-  },
-
-  dashboard: {
-    fontSize: 32,
-    fontWeight: 'bold',
-    color: '#30263D',
-    marginTop: 8,
-  },
-
-  settingButton: {
-    width: 62,
-    height: 62,
-    borderRadius: 31,
-    backgroundColor: '#E8DFEF',
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderWidth: 4,
-    borderColor: '#F0EAF5',
-  },
-
-  settingIcon: {
-    fontSize: 27,
-  },
-
-  welcomeCard: {
-    backgroundColor: '#625078',
-    padding: 25,
-    borderRadius: 25,
-    marginBottom: 42,
-  },
-
-  welcomeTitle: {
-    fontSize: 23,
+  salam: {
+    fontSize: 17,
     fontWeight: 'bold',
     color: '#FFFFFF',
-    marginBottom: 14,
+    marginBottom: 10,
   },
 
-  welcomeText: {
-    fontSize: 15,
+  descWelcome: {
+    fontSize: 12,
     color: '#F1EAF7',
-    lineHeight: 23,
+    lineHeight: 19,
   },
 
-  welcomeCode: {
-    fontSize: 15,
-    fontWeight: 'bold',
-    color: '#FFFFFF',
+  nim: {
+    fontSize: 11,
+    color: '#E6DCEE',
     marginTop: 14,
   },
 
   sectionTitle: {
-    fontSize: 21,
-    fontWeight: '600',
-    color: '#30263D',
-    marginBottom: 20,
+    fontSize: 17,
+    fontWeight: 'bold',
+    color: '#292333',
+    marginBottom: 16,
   },
 
-  statsContainer: {
+  statistik: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 48,
+    marginBottom: 32,
   },
 
   statCard: {
-    width: '31.5%',
     backgroundColor: '#FFFFFF',
-    borderRadius: 22,
-    paddingVertical: 25,
+    width: '31.5%',
+    borderRadius: 20,
+    paddingVertical: 20,
     alignItems: 'center',
-    justifyContent: 'center',
   },
 
   statIcon: {
-    fontSize: 29,
-    marginBottom: 12,
+    fontSize: 22,
+    marginBottom: 10,
   },
 
   statNumber: {
-    fontSize: 24,
-    fontWeight: '600',
-    color: '#30263D',
+    fontSize: 19,
+    fontWeight: 'bold',
+    color: '#292333',
   },
 
   statLabel: {
-    fontSize: 11,
-    color: '#81778B',
-    marginTop: 7,
+    fontSize: 10,
+    color: '#81788B',
+    marginTop: 8,
     textAlign: 'center',
   },
 
   menuCard: {
     backgroundColor: '#FFFFFF',
+    borderRadius: 20,
+    padding: 16,
     flexDirection: 'row',
     alignItems: 'center',
-    padding: 24,
-    borderRadius: 23,
-    marginBottom: 18,
+    marginBottom: 14,
   },
 
   menuIcon: {
-    fontSize: 35,
-    marginRight: 22,
+    width: 42,
+    height: 42,
+    backgroundColor: '#F1EAF7',
+    borderRadius: 12,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 14,
   },
 
-  menuContent: {
+  iconText: {
+    fontSize: 22,
+  },
+
+  menuInfo: {
     flex: 1,
   },
 
   menuTitle: {
-    fontSize: 18,
-    fontWeight: '600',
-    color: '#30263D',
-  },
-
-  menuDescription: {
     fontSize: 14,
-    color: '#81778B',
-    marginTop: 6,
+    fontWeight: 'bold',
+    color: '#342B40',
   },
 
-  infoCard: {
-    backgroundColor: '#FFFFFF',
-    padding: 25,
-    borderRadius: 23,
-    marginTop: 35,
-  },
-
-  infoTitle: {
-    fontSize: 19,
-    fontWeight: '600',
-    color: '#30263D',
-    marginBottom: 15,
-  },
-
-  infoText: {
-    fontSize: 15,
-    color: '#81778B',
-    lineHeight: 24,
-  },
-
-  footer: {
-    alignItems: 'center',
-    marginTop: 45,
-  },
-
-  footerText: {
-    fontSize: 13,
-    color: '#81778B',
-    textAlign: 'center',
-  },
-
-  footerSubText: {
-    fontSize: 12,
-    color: '#A69AAF',
-    marginTop: 10,
+  menuDesc: {
+    fontSize: 11,
+    color: '#81788B',
+    marginTop: 5,
   },
 });

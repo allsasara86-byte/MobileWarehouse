@@ -6,96 +6,69 @@ import {
   Text,
   StyleSheet,
   ScrollView,
-  Pressable,
-  Alert,
 } from 'react-native';
 
 export default function ProfileScreen() {
 
-  const nama = 'AllsaSara';
-  const nim = '202413007';
-  const prodi = 'Sistem Informasi';
-
   return (
-    <ScrollView
-      style={styles.container}
-      showsVerticalScrollIndicator={false}
-      contentContainerStyle={styles.content}
-    >
-
-      {/* TOMBOL PENGATURAN */}
-
-      <Pressable
-        style={styles.settingsButton}
-        onPress={() =>
-          Alert.alert(
-            'Pengaturan',
-            'Menu pengaturan profil'
-          )
-        }
-      >
-        <Text style={styles.settingsIcon}>⚙</Text>
-      </Pressable>
-
-      {/* IDENTITAS PROFIL */}
+    <ScrollView style={styles.container}>
 
       <View style={styles.profileHeader}>
 
         <View style={styles.avatar}>
-          <Text style={styles.avatarText}>S</Text>
+          <Text style={styles.avatarText}>
+            A
+          </Text>
         </View>
 
-        <Text style={styles.profileName}>
-          {nama}
+        <Text style={styles.name}>
+          Suhartini Allsa Sara
         </Text>
 
-        <Text style={styles.profileNim}>
-          {nim}
+        <Text style={styles.nim}>
+          202413007
         </Text>
 
-        <Text style={styles.profileProdi}>
-          {prodi}
+        <Text style={styles.prodi}>
+          Sistem Informasi
         </Text>
 
       </View>
 
-      {/* INFORMASI AKUN */}
-
       <View style={styles.card}>
 
-        <Text style={styles.cardTitle}>
+        <Text style={styles.sectionTitle}>
           Informasi Akun
         </Text>
 
-        <View style={styles.infoRow}>
+        <View style={styles.row}>
           <Text style={styles.label}>Nama</Text>
-          <Text style={styles.value}>{nama}</Text>
+          <Text style={styles.value}>Suhartini Allsa Sara</Text>
         </View>
 
-        <View style={styles.infoRow}>
+        <View style={styles.row}>
           <Text style={styles.label}>NIM</Text>
-          <Text style={styles.value}>{nim}</Text>
+          <Text style={styles.value}>202413007</Text>
         </View>
 
-        <View style={styles.infoRow}>
+        <View style={styles.row}>
           <Text style={styles.label}>Program Studi</Text>
-          <Text style={styles.value}>{prodi}</Text>
+          <Text style={styles.value}>Sistem Informasi</Text>
         </View>
 
       </View>
 
-      {/* TENTANG APLIKASI */}
-
       <View style={styles.card}>
 
-        <Text style={styles.cardTitle}>
+        <Text style={styles.sectionTitle}>
           Tentang Aplikasi
         </Text>
 
         <Text style={styles.description}>
           Mobile Warehouse Management System
-          merupakan aplikasi pembelajaran React Native
-          yang dikembangkan secara bertahap.
+          merupakan aplikasi pembelajaran
+          React Native yang dikembangkan
+          secara bertahap.
         </Text>
 
       </View>
@@ -108,118 +81,87 @@ const styles = StyleSheet.create({
 
   container: {
     flex: 1,
-    backgroundColor: '#F7F3FA',
-  },
-
-  content: {
+    backgroundColor: '#F5F1FA',
     paddingHorizontal: 20,
-    paddingTop: 45,
-    paddingBottom: 30,
-  },
-
-  settingsButton: {
-    position: 'absolute',
-    top: 15,
-    right: 20,
-    width: 45,
-    height: 45,
-    borderRadius: 25,
-    backgroundColor: '#E8DFEF',
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 3,
-    borderColor: '#F0EAF5',
-    zIndex: 1,
-  },
-
-  settingsIcon: {
-    fontSize: 25,
-    color: '#625078',
+    paddingTop: 55,
   },
 
   profileHeader: {
     alignItems: 'center',
-    marginTop: 20,
-    marginBottom: 45,
+    marginBottom: 25,
   },
 
   avatar: {
-    width: 125,
-    height: 125,
-    borderRadius: 65,
-    backgroundColor: '#625078',
+    width: 90,
+    height: 90,
+    borderRadius: 45,
+    backgroundColor: '#68527C',
     alignItems: 'center',
     justifyContent: 'center',
+    marginBottom: 12,
   },
 
   avatarText: {
-    fontSize: 48,
     color: '#FFFFFF',
-    fontWeight: '500',
+    fontSize: 34,
+    fontWeight: '800',
   },
 
-  profileName: {
-    fontSize: 25,
-    fontWeight: '700',
-    color: '#30263D',
-    marginTop: 20,
-    textAlign: 'center',
+  name: {
+    fontSize: 22,
+    fontWeight: '800',
+    color: '#292333',
   },
 
-  profileNim: {
-    fontSize: 16,
-    color: '#625078',
-    marginTop: 8,
-    fontWeight: '600',
+  nim: {
+    fontSize: 13,
+    color: '#68527C',
+    marginTop: 4,
   },
 
-  profileProdi: {
-    fontSize: 16,
-    color: '#81778B',
-    marginTop: 5,
+  prodi: {
+    fontSize: 13,
+    color: '#81788B',
+    marginTop: 3,
   },
 
   card: {
     backgroundColor: '#FFFFFF',
-    borderRadius: 22,
-    padding: 20,
-    marginBottom: 18,
+    borderRadius: 16,
+    padding: 18,
+    marginBottom: 15,
   },
 
-  cardTitle: {
-    fontSize: 19,
-    fontWeight: '600',
-    color: '#30263D',
-    marginBottom: 22,
+  sectionTitle: {
+    fontSize: 16,
+    fontWeight: '800',
+    color: '#68527C',
+    marginBottom: 15,
   },
 
-  infoRow: {
+  row: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingVertical: 15,
+    paddingVertical: 10,
     borderBottomWidth: 1,
-    borderBottomColor: '#EDE8F1',
+    borderBottomColor: '#F1EAF7',
   },
 
   label: {
-    fontSize: 14,
-    color: '#81778B',
+    fontSize: 12,
+    color: '#81788B',
   },
 
   value: {
-    fontSize: 14,
-    color: '#30263D',
-    fontWeight: '500',
-    flexShrink: 1,
-    textAlign: 'right',
-    marginLeft: 12,
+    fontSize: 12,
+    fontWeight: '700',
+    color: '#342B40',
   },
 
   description: {
-    fontSize: 14,
-    lineHeight: 23,
-    color: '#81778B',
+    fontSize: 13,
+    lineHeight: 21,
+    color: '#81788B',
   },
 
 });
