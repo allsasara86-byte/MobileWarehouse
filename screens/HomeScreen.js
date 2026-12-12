@@ -87,19 +87,19 @@ export default function HomeScreen() {
         <View style={styles.statistik}>
           <View style={styles.statCard}>
             <Text style={styles.statIcon}>📦</Text>
-            <Text style={styles.statNumber}>120</Text>
+            <Text style={styles.statNumber}>175</Text>
             <Text style={styles.statLabel}>Barang</Text>
           </View>
 
           <View style={styles.statCard}>
             <Text style={styles.statIcon}>📥</Text>
-            <Text style={styles.statNumber}>35</Text>
+            <Text style={styles.statNumber}>68</Text>
             <Text style={styles.statLabel}>Barang Masuk</Text>
           </View>
 
           <View style={styles.statCard}>
             <Text style={styles.statIcon}>📤</Text>
-            <Text style={styles.statNumber}>18</Text>
+            <Text style={styles.statNumber}>45</Text>
             <Text style={styles.statLabel}>Barang Keluar</Text>
           </View>
         </View>

@@ -39,8 +39,6 @@ const products = [
     category: 'Elektronik',
     stock: 12,
   },
-
-  // 5 DATA BARANG BARU
   {
     id: '5',
     code: 'BRG005',
@@ -76,6 +74,34 @@ const products = [
     category: 'Elektronik',
     stock: 12,
   },
+  {
+    id: '10',
+    code: 'BRG010',
+    name: 'Speaker Bluetooth',
+    category: 'Aksesoris',
+    stock: 18,
+  },
+  {
+    id: '11',
+    code: 'BRG011',
+    name: 'Mesin Fotokopi',
+    category: 'Elektronik',
+    stock: 7,
+  },
+  {
+    id: '12',
+    code: 'BRG012',
+    name: 'Meja Kantor',
+    category: 'Furniture',
+    stock: 10,
+  },
+  {
+    id: '13',
+    code: 'BRG013',
+    name: 'Kursi Kantor',
+    category: 'Furniture',
+    stock: 15,
+  },
 ];
 
 export default function ProductScreen() {
@@ -95,13 +121,11 @@ export default function ProductScreen() {
       style={styles.card}
       onPress={() => handleDetail(item)}
     >
-
       <View style={styles.iconContainer}>
         <Text style={styles.icon}>📦</Text>
       </View>
 
       <View style={styles.info}>
-
         <Text style={styles.code}>
           {item.code}
         </Text>
@@ -113,11 +137,9 @@ export default function ProductScreen() {
         <Text style={styles.category}>
           {item.category}
         </Text>
-
       </View>
 
       <View style={styles.stockBox}>
-
         <Text style={styles.stockNumber}>
           {item.stock}
         </Text>
@@ -125,9 +147,7 @@ export default function ProductScreen() {
         <Text style={styles.stockText}>
           stok
         </Text>
-
       </View>
-
     </Pressable>
   );
 
